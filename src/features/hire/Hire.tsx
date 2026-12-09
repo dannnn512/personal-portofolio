@@ -59,7 +59,7 @@ export default function Hire() {
         <Button variant="secondary" size="lg" href="mailto:arya.ziddan7@gmail.com" className="max-md:hidden">
           EMAIL ME
         </Button>
-        <Button variant="secondary" size="lg" href="/cv.pdf" className="max-md:w-full max-md:py-4 max-md:text-[15px]">
+        <Button variant="secondary" size="lg" href="/Ziddan_Aryasatya_Nugraha_CV.pdf" download className="max-md:w-full max-md:py-4 max-md:text-[15px]">
           DOWNLOAD CV ↓
         </Button>
         <HandNote rotate={-3} color="#ffd84a" fontSize={26} style={{ marginLeft: 16 }} className="max-md:hidden">

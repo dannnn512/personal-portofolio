@@ -31,26 +31,36 @@ export default function Archive() {
         ))}
       </div>
 
-      {/* Earlier work — compact list */}
-      <div className="mt-16 max-md:mt-10">
-        <p className="font-mono text-[12px] text-muted tracking-[0.18em] mb-4">EARLIER WORK</p>
-        <ul className="list-none p-0 m-0 border-t-2 border-cream">
-          {EARLIER_WORK.map((item) => (
-            <li
-              key={item.name}
-              className="border-b-2 border-cream py-4 flex flex-wrap gap-x-4 gap-y-1 items-baseline"
-            >
-              <span className="font-display font-extrabold text-cream text-[18px] tracking-[-0.01em]">
-                {item.name}
-              </span>
-              <span className="font-mono text-[11px] text-muted tracking-[0.14em] uppercase">
-                {item.company}
-              </span>
-              <span className="font-sans text-[14px] text-muted">{item.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Everything else — collapsed behind "See all" */}
+      <details className="group mt-16 max-md:mt-10">
+        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center gap-3 border-2 border-cream px-6 py-4 font-display font-bold uppercase text-cream text-[14px] tracking-[0.04em] hover:bg-cream/10 transition-colors">
+          <span className="group-open:hidden">See all {EARLIER_WORK.reduce((n, g) => n + g.projects.length, 0)} other projects +</span>
+          <span className="hidden group-open:inline">Hide −</span>
+        </summary>
+        {EARLIER_WORK.map((group) => (
+          <div key={group.company} className="mt-20 max-md:mt-14">
+            <p className="font-mono text-[12px] text-muted tracking-[0.18em] uppercase mb-3">
+              {group.company}
+            </p>
+            <ul className="list-none p-0 m-0 border-t-2 border-cream">
+              {group.projects.map((item) => (
+                <li
+                  key={item.name}
+                  className="border-b-2 border-cream py-4 flex flex-wrap gap-x-4 gap-y-1 items-baseline"
+                >
+                  <span className="font-display font-extrabold text-cream text-[18px] tracking-[-0.01em]">
+                    {item.name}
+                  </span>
+                  <span className="font-sans text-[14px] text-muted">{item.note}</span>
+                  <span className="ml-auto font-mono text-[11px] text-electric tracking-[0.14em] uppercase">
+                    {item.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </details>
     </section>
   )
 }
