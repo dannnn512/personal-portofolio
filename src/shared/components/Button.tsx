@@ -5,6 +5,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary-electric' | 'primary-hot' | 'secondary'
   size?: 'md' | 'lg'
   href?: string
+  download?: boolean
 }
 
 export default function Button({
@@ -13,6 +14,7 @@ export default function Button({
   className,
   children,
   href,
+  download,
   ...props
 }: ButtonProps) {
   const base =
@@ -32,7 +34,7 @@ export default function Button({
   const classes = cn(base, variants[variant], sizes[size], className)
 
   if (href) {
-    // Static files (e.g. /cv.pdf) must bypass the router or they hit the 404 route
+    // Static files (e.g. the CV pdf) must bypass the router or they hit the 404 route
     const isInternal =
       href.startsWith('/') && !href.startsWith('//') && !/\.[a-z0-9]+$/i.test(href)
     if (isInternal) {
@@ -45,6 +47,7 @@ export default function Button({
     return (
       <a
         href={href}
+        download={download || undefined}
         className={classes}
         target={href.startsWith('http') ? '_blank' : undefined}
         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
